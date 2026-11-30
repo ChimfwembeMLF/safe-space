@@ -13,7 +13,10 @@ const bcrypt = require('bcryptjs');
 const DB_NAME = process.env.DB_NAME || 'safe_space';
 
 async function run() {
-  const connection = process.env.DB_SOCKET
+  // Use the Unix socket only if it is set and actually exists on this machine;
+  // otherwise fall back to host/port TCP so the config is portable.
+  const useSocket = process.env.DB_SOCKET && fs.existsSync(process.env.DB_SOCKET);
+  const connection = useSocket
     ? { socketPath: process.env.DB_SOCKET }
     : { host: process.env.DB_HOST || 'localhost', port: Number(process.env.DB_PORT) || 3306 };
 

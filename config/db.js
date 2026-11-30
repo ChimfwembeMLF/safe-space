@@ -1,10 +1,13 @@
 // MySQL connection pool, shared across the app.
 require('dotenv').config();
+const fs = require('fs');
 const mysql = require('mysql2/promise');
 
-// Connect via Unix socket when DB_SOCKET is set (e.g. XAMPP's mysql.sock),
-// otherwise fall back to host/port TCP.
-const connection = process.env.DB_SOCKET
+// Use a Unix socket only when DB_SOCKET is set AND that socket actually exists
+// on this machine (e.g. XAMPP's mysql.sock on macOS). Otherwise fall back to
+// host/port TCP, so the same configuration is portable to other computers.
+const useSocket = process.env.DB_SOCKET && fs.existsSync(process.env.DB_SOCKET);
+const connection = useSocket
   ? { socketPath: process.env.DB_SOCKET }
   : { host: process.env.DB_HOST || 'localhost', port: Number(process.env.DB_PORT) || 3306 };
 
