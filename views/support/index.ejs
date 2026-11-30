@@ -1,0 +1,24 @@
+<h1>Support directory</h1>
+<p class="lead">Verified organisations and services. Please confirm details directly with each service,
+  as circumstances can change.</p>
+
+<% if (contacts.length === 0) { %>
+  <p class="meta">No support contacts have been published yet.</p>
+<% } else { %>
+  <div class="grid grid-2">
+    <% contacts.forEach((c) => { %>
+      <article class="card <%= c.is_emergency ? 'emergency-card' : '' %>">
+        <h3 style="margin-top:0"><%= c.name %> <% if (c.is_emergency) { %><span class="tag">Emergency</span><% } %></h3>
+        <% if (c.description) { %><p class="meta"><%= c.description %></p><% } %>
+        <% if (c.phone) { %><p><strong>Call:</strong> <a href="tel:<%= c.phone %>"><%= c.phone %></a></p><% } %>
+        <% if (c.email) { %><p><strong>Email:</strong> <a href="mailto:<%= c.email %>"><%= c.email %></a></p><% } %>
+        <% if (c.website) { %><p><a href="<%= c.website %>" rel="noopener noreferrer" target="_blank">Visit website</a></p><% } %>
+        <% if (c.last_verified) { %>
+          <p class="verified">✓ Last checked: <%= c.last_verified %></p>
+        <% } else { %>
+          <p class="unverified">Verification date not recorded</p>
+        <% } %>
+      </article>
+    <% }) %>
+  </div>
+<% } %>

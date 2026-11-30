@@ -1,0 +1,19 @@
+<h1>Resources</h1>
+<p class="lead">Educational information on mental health and well-being. This content is for learning and
+  support — it is not a diagnosis or a substitute for professional care.</p>
+
+<% if (resources.length === 0) { %>
+  <p class="meta">No resources have been published yet.</p>
+<% } else { %>
+  <% categories.forEach((cat) => { %>
+    <h2 style="text-transform: capitalize"><%= cat %></h2>
+    <div class="grid grid-3">
+      <% resources.filter((r) => r.category === cat).forEach((r) => { %>
+        <article class="card">
+          <h3><a href="/resources/<%= r.id %>"><%= r.title %></a></h3>
+          <p class="meta"><%= r.summary || '' %></p>
+        </article>
+      <% }) %>
+    </div>
+  <% }) %>
+<% } %>

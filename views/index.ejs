@@ -1,0 +1,41 @@
+<section class="hero">
+  <h1>A calmer place to understand your mental health.</h1>
+  <p class="lead">Safe Space offers reliable educational resources, private well-being check-ins,
+    moderated peer support and verified information on where to find help.</p>
+  <div class="actions">
+    <a class="btn" href="/resources">Explore resources</a>
+    <a class="btn btn-secondary" href="/support/crisis">Get help now</a>
+  </div>
+</section>
+
+<% if (emergency && emergency.length) { %>
+  <div class="callout" role="region" aria-label="Urgent support">
+    <strong>Need urgent help?</strong>
+    <% emergency.forEach((c) => { %>
+      <%= c.name %><% if (c.phone) { %> — <strong><%= c.phone %></strong><% } %>.
+    <% }) %>
+    See the <a href="/support/crisis">Get help now</a> page.
+  </div>
+<% } %>
+
+<h2>Featured resources</h2>
+<% if (resources.length === 0) { %>
+  <p class="meta">No resources have been published yet.</p>
+<% } else { %>
+  <div class="grid grid-3">
+    <% resources.forEach((r) => { %>
+      <article class="card">
+        <span class="tag"><%= r.category %></span>
+        <h3><a href="/resources/<%= r.id %>"><%= r.title %></a></h3>
+        <p class="meta"><%= r.summary || '' %></p>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+
+<h2>How Safe Space helps</h2>
+<div class="grid grid-3">
+  <div class="card"><h3>Learn</h3><p class="meta">Clear, non-judgemental information about stress, anxiety, well-being and self-care.</p></div>
+  <div class="card"><h3>Reflect</h3><p class="meta">Private check-ins to notice how you feel over time. Visible only to you.</p></div>
+  <div class="card"><h3>Connect</h3><p class="meta">Moderated, anonymous-friendly discussion with a supportive community.</p></div>
+</div>

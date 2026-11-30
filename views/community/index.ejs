@@ -1,0 +1,23 @@
+<div class="toolbar">
+  <h1 style="margin:0">Community</h1>
+  <% if (isAuthenticated) { %>
+    <a class="btn" href="/community/new">Start a discussion</a>
+  <% } else { %>
+    <a class="btn btn-secondary" href="/auth/login">Sign in to post</a>
+  <% } %>
+</div>
+<p class="meta">A moderated, supportive space. Please follow the
+  <a href="/guidelines">community guidelines</a>. This is peer support, not professional advice.</p>
+
+<% if (posts.length === 0) { %>
+  <p class="meta">No discussions yet. Be the first to share.</p>
+<% } else { %>
+  <ul class="stack">
+    <% posts.forEach((p) => { %>
+      <li class="card">
+        <h3 style="margin:0 0 .25rem"><a href="/community/<%= p.id %>"><%= p.title %></a></h3>
+        <p class="meta">by <%= displayName(p) %> · <%= p.created_at %> · <%= p.comment_count %> comment(s)</p>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>

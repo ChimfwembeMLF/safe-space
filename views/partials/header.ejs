@@ -1,0 +1,23 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">Safe&nbsp;Space</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/resources" class="<%= currentPath.startsWith('/resources') ? 'active' : '' %>">Resources</a>
+      <a href="/community" class="<%= currentPath.startsWith('/community') ? 'active' : '' %>">Community</a>
+      <a href="/support" class="<%= currentPath === '/support' ? 'active' : '' %>">Support</a>
+      <a href="/contact" class="<%= currentPath.startsWith('/contact') ? 'active' : '' %>">Contact</a>
+      <% if (isAuthenticated) { %>
+        <a href="/checkins">Check-ins</a>
+        <a href="/dashboard">Dashboard</a>
+        <% if (isAdmin) { %><a href="/admin" class="admin-link">Admin</a><% } %>
+        <form action="/auth/logout?_method=POST" method="post" class="inline-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="link-button">Sign out</button>
+        </form>
+      <% } else { %>
+        <a href="/auth/login">Sign in</a>
+        <a href="/auth/register" class="btn btn-small">Create account</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

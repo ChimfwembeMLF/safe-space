@@ -1,0 +1,29 @@
+<div class="toolbar">
+  <h1 style="margin:0">Manage resources</h1>
+  <a class="btn" href="/admin/resources/new">New resource</a>
+</div>
+<% if (resources.length === 0) { %>
+  <p class="meta">No resources yet.</p>
+<% } else { %>
+  <table>
+    <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% resources.forEach((r) => { %>
+        <tr>
+          <td><%= r.title %></td>
+          <td><%= r.category %></td>
+          <td><span class="tag"><%= r.status %></span></td>
+          <td class="meta"><%= r.updated_at %></td>
+          <td>
+            <a href="/admin/resources/<%= r.id %>/edit">Edit</a>
+            <form action="/admin/resources/<%= r.id %>?_method=DELETE" method="post" class="inline-form"
+                  data-confirm="Delete this resource permanently?">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="link-button" type="submit" style="color:var(--error-ink)">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>

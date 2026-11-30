@@ -1,0 +1,31 @@
+<div class="toolbar">
+  <h1 style="margin:0">Support directory</h1>
+  <a class="btn" href="/admin/support/new">New contact</a>
+</div>
+<div class="callout warn">Verify contact details and set a "last checked" date before publishing (FR-12).</div>
+<% if (contacts.length === 0) { %>
+  <p class="meta">No support contacts yet.</p>
+<% } else { %>
+  <table>
+    <thead><tr><th>Name</th><th>Phone</th><th>Emergency</th><th>Published</th><th>Last checked</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% contacts.forEach((c) => { %>
+        <tr>
+          <td><%= c.name %></td>
+          <td class="meta"><%= c.phone || '—' %></td>
+          <td><%= c.is_emergency ? 'Yes' : 'No' %></td>
+          <td><%= c.is_published ? 'Yes' : 'No' %></td>
+          <td class="meta"><%= c.last_verified || 'Not set' %></td>
+          <td>
+            <a href="/admin/support/<%= c.id %>/edit">Edit</a>
+            <form action="/admin/support/<%= c.id %>?_method=DELETE" method="post" class="inline-form"
+                  data-confirm="Remove this support contact?">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="link-button" type="submit" style="color:var(--error-ink)">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>

@@ -1,0 +1,40 @@
+<h1><%= title %></h1>
+<% if (errors.length) { %>
+  <div class="errors"><ul><% errors.forEach((e) => { %><li><%= e.msg %></li><% }) %></ul></div>
+<% } %>
+<form action="<%= action %>" method="post" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="field">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="<%= contact.name || '' %>" required>
+  </div>
+  <div class="field">
+    <label for="description">Description</label>
+    <input type="text" id="description" name="description" value="<%= contact.description || '' %>" maxlength="500">
+  </div>
+  <div class="grid grid-2">
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" name="phone" value="<%= contact.phone || '' %>">
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" value="<%= contact.email || '' %>">
+    </div>
+  </div>
+  <div class="field">
+    <label for="website">Website</label>
+    <input type="url" id="website" name="website" value="<%= contact.website || '' %>">
+  </div>
+  <div class="field">
+    <label for="last_verified">Last verified</label>
+    <input type="date" id="last_verified" name="last_verified" value="<%= contact.last_verified || '' %>">
+    <p class="hint">The date you last confirmed these details are correct.</p>
+  </div>
+  <div class="radio-row field">
+    <label><input type="checkbox" name="is_emergency" value="1" <%= contact.is_emergency ? 'checked' : '' %>> Emergency contact</label>
+    <label><input type="checkbox" name="is_published" value="1" <%= contact.is_published ? 'checked' : '' %>> Published</label>
+  </div>
+  <button type="submit" class="btn">Save</button>
+  <a class="btn btn-secondary" href="/admin/support">Cancel</a>
+</form>

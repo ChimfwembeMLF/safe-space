@@ -1,0 +1,62 @@
+<p class="meta"><a href="/community">← Community</a></p>
+<article class="card">
+  <h1 style="margin-top:0"><%= post.title %></h1>
+  <p class="meta">by <%= displayName(post) %> · <%= post.created_at %></p>
+  <% post.body.split(/\n\n+/).forEach((para) => { %><p><%= para %></p><% }) %>
+
+  <% if (isAuthenticated) { %>
+    <details>
+      <summary class="meta">Report this post</summary>
+      <form action="/community/report" method="post" class="stack" style="margin-top:.5rem">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="target_type" value="post">
+        <input type="hidden" name="target_id" value="<%= post.id %>">
+        <input type="text" name="reason" placeholder="Briefly, what's the problem?" required>
+        <button class="btn btn-small btn-secondary" type="submit">Send report</button>
+      </form>
+    </details>
+  <% } %>
+</article>
+
+<h2>Replies</h2>
+<% if (comments.length === 0) { %>
+  <p class="meta">No replies yet.</p>
+<% } else { %>
+  <ul class="stack">
+    <% comments.forEach((c) => { %>
+      <li class="card">
+        <p class="meta"><%= displayName(c) %> · <%= c.created_at %></p>
+        <p><%= c.body %></p>
+        <% if (isAuthenticated) { %>
+          <details>
+            <summary class="meta">Report</summary>
+            <form action="/community/report" method="post" class="stack" style="margin-top:.5rem">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="target_type" value="comment">
+              <input type="hidden" name="target_id" value="<%= c.id %>">
+              <input type="text" name="reason" placeholder="Briefly, what's the problem?" required>
+              <button class="btn btn-small btn-secondary" type="submit">Send report</button>
+            </form>
+          </details>
+        <% } %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<% if (isAuthenticated) { %>
+  <h3>Add a reply</h3>
+  <form action="/community/<%= post.id %>/comments" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field">
+      <textarea name="body" required placeholder="Share a supportive reply…"></textarea>
+    </div>
+    <div class="radio-row field">
+      <label><input type="radio" name="display_mode" value="anonymous" checked> Anonymous</label>
+      <label><input type="radio" name="display_mode" value="name"> <%= currentUser.displayName %></label>
+    </div>
+    <button class="btn" type="submit">Reply</button>
+  </form>
+<% } else { %>
+  <p class="meta"><a href="/auth/login">Sign in</a> to reply.</p>
+<% } %>

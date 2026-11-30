@@ -1,0 +1,11 @@
+<p class="meta"><a href="/resources">← All resources</a></p>
+<span class="tag"><%= resource.category %></span>
+<h1><%= resource.title %></h1>
+<% if (resource.summary) { %><p class="lead"><%= resource.summary %></p><% } %>
+<article class="card">
+  <% resource.body.split(/\n\n+/).forEach((para) => { %>
+    <p><%= para %></p>
+  <% }) %>
+</article>
+<div class="callout warn">If you are struggling, you don't have to cope alone.
+  Visit <a href="/support">Support</a> or <a href="/support/crisis">Get help now</a>.</div>

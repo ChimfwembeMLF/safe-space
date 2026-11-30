@@ -1,0 +1,31 @@
+<h1>Manage accounts</h1>
+<p class="meta">Apply access restrictions only where justified and documented (FR-15).</p>
+<% if (users.length === 0) { %>
+  <p class="meta">No accounts yet.</p>
+<% } else { %>
+  <table>
+    <thead><tr><th>Display name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Action</th></tr></thead>
+    <tbody>
+      <% users.forEach((u) => { %>
+        <tr>
+          <td><%= u.display_name %></td>
+          <td class="meta"><%= u.email %></td>
+          <td><span class="tag"><%= u.role %></span></td>
+          <td><%= u.is_active ? 'Active' : 'Restricted' %></td>
+          <td class="meta"><%= u.created_at %></td>
+          <td>
+            <% if (u.role !== 'admin') { %>
+              <form action="/admin/users/<%= u.id %>/active" method="post" class="inline-form">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="active" value="<%= u.is_active ? '0' : '1' %>">
+                <button class="link-button" type="submit"><%= u.is_active ? 'Restrict' : 'Reactivate' %></button>
+              </form>
+            <% } else { %>
+              <span class="meta">—</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>

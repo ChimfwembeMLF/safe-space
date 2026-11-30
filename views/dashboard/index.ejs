@@ -1,0 +1,23 @@
+<h1>Welcome, <%= currentUser.displayName %></h1>
+<p class="lead">Your personal space. Check in with how you're feeling, explore resources, or join the community.</p>
+
+<div class="grid grid-3">
+  <a class="card" href="/checkins"><h3>Well-being check-in</h3><p class="meta">Record how you feel. Private to you.</p></a>
+  <a class="card" href="/resources"><h3>Resources</h3><p class="meta">Learn about mental health and self-care.</p></a>
+  <a class="card" href="/community"><h3>Community</h3><p class="meta">Share and support, anonymously if you prefer.</p></a>
+</div>
+
+<h2>Your recent check-ins</h2>
+<% if (recentCheckins.length === 0) { %>
+  <p class="meta">You haven't recorded any check-ins yet. <a href="/checkins">Add one →</a></p>
+<% } else { %>
+  <ul class="stack">
+    <% recentCheckins.forEach((c) => { %>
+      <li class="card">
+        <strong><%= c.mood.replace('_', ' ') %></strong>
+        <span class="meta">— <%= c.created_at %></span>
+        <% if (c.reflection) { %><p><%= c.reflection %></p><% } %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>

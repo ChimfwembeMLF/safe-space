@@ -1,0 +1,33 @@
+{
+  "name": "safe-space",
+  "version": "1.0.0",
+  "description": "Safe Space — a web-based mental health support system (educational resources, well-being check-ins, moderated peer support and verified crisis information).",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "db:init": "node db/init.js"
+  },
+  "keywords": [
+    "mental-health",
+    "express",
+    "mysql",
+    "ejs"
+  ],
+  "author": "Blessings Ziella",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-flash": "^0.1.1",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-ejs-layouts": "^2.5.1",
+    "express-rate-limit": "^7.4.0",
+    "express-session": "^1.18.0",
+    "express-validator": "^7.2.0",
+    "helmet": "^7.1.0",
+    "method-override": "^3.0.0",
+    "mysql2": "^3.11.0"
+  }
+}

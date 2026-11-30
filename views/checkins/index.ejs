@@ -1,0 +1,45 @@
+<h1>Well-being check-ins</h1>
+<div class="callout">These check-ins are <strong>private to you</strong>. They are not monitored, and they are
+  not a diagnosis or risk assessment. You can delete any entry at any time.</div>
+
+<div class="card">
+  <h2 style="margin-top:0">How are you feeling right now?</h2>
+  <form action="/checkins" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field">
+      <label for="mood">Mood</label>
+      <select id="mood" name="mood" required>
+        <% moods.forEach((m) => { %>
+          <option value="<%= m %>"><%= m.replace('_', ' ') %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="field">
+      <label for="reflection">Reflection (optional)</label>
+      <textarea id="reflection" name="reflection" maxlength="1000" placeholder="Anything you'd like to note…"></textarea>
+    </div>
+    <button type="submit" class="btn">Save check-in</button>
+  </form>
+</div>
+
+<h2>Your history</h2>
+<% if (checkins.length === 0) { %>
+  <p class="meta">No check-ins yet.</p>
+<% } else { %>
+  <ul class="stack">
+    <% checkins.forEach((c) => { %>
+      <li class="card">
+        <div class="toolbar" style="margin-bottom:.25rem">
+          <strong style="text-transform:capitalize"><%= c.mood.replace('_', ' ') %></strong>
+          <form action="/checkins/<%= c.id %>?_method=DELETE" method="post" class="inline-form"
+                data-confirm="Delete this check-in?">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button class="link-button" type="submit">Delete</button>
+          </form>
+        </div>
+        <p class="meta"><%= c.created_at %></p>
+        <% if (c.reflection) { %><p><%= c.reflection %></p><% } %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>

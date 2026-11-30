@@ -1,0 +1,53 @@
+<h1>Moderation</h1>
+<p class="meta">Review reported content and take proportionate action. Every action is logged.</p>
+
+<h2>Open reports (<%= reports.length %>)</h2>
+<% if (reports.length === 0) { %>
+  <p class="meta">No open reports. Thank you.</p>
+<% } else { %>
+  <table>
+    <thead><tr><th>Target</th><th>Reason</th><th>Received</th><th>Action</th></tr></thead>
+    <tbody>
+      <% reports.forEach((r) => { %>
+        <tr>
+          <td><%= r.target_type %> #<%= r.target_id %></td>
+          <td><%= r.reason %></td>
+          <td class="meta"><%= r.created_at %></td>
+          <td>
+            <form action="/moderation/<%= r.id %>/action" method="post" class="stack">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="target_type" value="<%= r.target_type %>">
+              <input type="hidden" name="target_id" value="<%= r.target_id %>">
+              <select name="decision">
+                <option value="hide">Hide content</option>
+                <option value="remove">Remove content</option>
+                <option value="dismiss">Dismiss report</option>
+              </select>
+              <input type="text" name="notes" placeholder="Notes (optional)">
+              <button class="btn btn-small" type="submit">Apply</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<h2>Recent actions</h2>
+<% if (recent.length === 0) { %>
+  <p class="meta">No actions recorded yet.</p>
+<% } else { %>
+  <table>
+    <thead><tr><th>When</th><th>Target</th><th>Action</th><th>Notes</th></tr></thead>
+    <tbody>
+      <% recent.forEach((a) => { %>
+        <tr>
+          <td class="meta"><%= a.created_at %></td>
+          <td><%= a.target_type %> #<%= a.target_id %></td>
+          <td><%= a.action %></td>
+          <td class="meta"><%= a.notes || '' %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>

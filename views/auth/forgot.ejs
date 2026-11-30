@@ -1,0 +1,13 @@
+<div class="narrow">
+  <h1>Reset your password</h1>
+  <p class="meta">Enter your email and we'll send reset instructions if the account exists.</p>
+  <form action="/auth/forgot" method="post" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+    </div>
+    <button type="submit" class="btn">Send instructions</button>
+  </form>
+  <p class="hint">Note: email delivery is not yet implemented in this draft build.</p>
+</div>

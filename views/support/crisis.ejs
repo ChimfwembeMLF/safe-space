@@ -1,0 +1,23 @@
+<h1>Get help now</h1>
+<div class="callout warn">
+  <strong>Safe Space is not an emergency service.</strong> If you or someone else is in immediate danger,
+  please contact your local emergency services or one of the verified helplines below right away.
+</div>
+
+<% if (emergency && emergency.length) { %>
+  <div class="grid grid-2">
+    <% emergency.forEach((c) => { %>
+      <article class="card emergency-card">
+        <h3 style="margin-top:0"><%= c.name %></h3>
+        <% if (c.description) { %><p class="meta"><%= c.description %></p><% } %>
+        <% if (c.phone) { %><p><strong>Call:</strong> <a href="tel:<%= c.phone %>"><%= c.phone %></a></p><% } %>
+        <% if (c.website) { %><p><a href="<%= c.website %>" rel="noopener noreferrer" target="_blank">Website</a></p><% } %>
+        <% if (c.last_verified) { %><p class="verified">Last checked: <%= c.last_verified %></p><% } %>
+      </article>
+    <% }) %>
+  </div>
+<% } else { %>
+  <p class="meta">Verified emergency contacts will appear here once confirmed by an administrator.</p>
+<% } %>
+
+<p><a href="/support">See the full support directory →</a></p>

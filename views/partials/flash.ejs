@@ -1,0 +1,9 @@
+<% if (flash.success && flash.success.length) { %>
+  <div class="alert alert-success" role="status"><%= flash.success.join(' ') %></div>
+<% } %>
+<% if (flash.error && flash.error.length) { %>
+  <div class="alert alert-error" role="alert"><%= flash.error.join(' ') %></div>
+<% } %>
+<% if (flash.info && flash.info.length) { %>
+  <div class="alert alert-info" role="status"><%= flash.info.join(' ') %></div>
+<% } %>
