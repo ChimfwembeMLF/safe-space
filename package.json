@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node app.js",
     "dev": "node --watch app.js",
-    "db:init": "node db/init.js"
+    "db:init": "node db/init.js",
+    "db:seed": "node db/seed-content.js",
+    "db:seed:demo": "node db/seed-content.js --demo"
   },
   "keywords": [
     "mental-health",

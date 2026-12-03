@@ -139,6 +139,18 @@
       "accessCount": 1,
       "lastAccessed": 1796299765404,
       "type": "file"
+    },
+    {
+      "path": "db/seed-data.js",
+      "accessCount": 1,
+      "lastAccessed": 1796300954447,
+      "type": "file"
+    },
+    {
+      "path": "db/seed-content.js",
+      "accessCount": 1,
+      "lastAccessed": 1796300981397,
+      "type": "file"
     }
   ],
   "userDirectives": []

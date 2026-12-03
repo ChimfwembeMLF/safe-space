@@ -107,6 +107,19 @@ What happens:
 - Sessions are stored in MySQL (`sessions` table), so users stay signed in across redeploys.
 - `GET /healthz` reports app + database health.
 
+**Loading content:** once deployed, open the **app** container's terminal in Dokploy
+(or `docker exec -it <app-container> sh`) and run:
+
+```bash
+node db/seed-content.js          # 12 articles + Zambian support contacts
+node db/seed-content.js --demo   # also demo users, posts, comments, check-ins, reports
+```
+
+It only adds what is missing and is safe to re-run. Support contacts are added
+**unpublished** — confirm each number, set "last verified" and publish them in
+Admin → Support. Demo community posts look like real users' posts, so only use
+`--demo` on a staging or demo site, not where real people will be reading.
+
 > **Never run `npm run db:init` against production.** It drops and recreates every table.
 
 **Backups:** add a scheduled job in Dokploy (or on the host) such as
@@ -123,6 +136,8 @@ db/
   seed.sql             Roles, sample resources, sample support contacts
   init.js              Local only: (re)creates DB, applies schema+seed — destructive
   ensure-admin.js      Non-destructive admin bootstrap, run on container start
+  seed-content.js      Idempotent content seeder (npm run db:seed / db:seed:demo)
+  seed-data.js         Articles, support contacts and demo community content
 middleware/
   auth.js              requireAuth / requireAdmin / view locals
   security.js          CSRF protection
