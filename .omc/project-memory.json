@@ -133,6 +133,12 @@
       "accessCount": 1,
       "lastAccessed": 1796299435417,
       "type": "file"
+    },
+    {
+      "path": "docker-compose.yml",
+      "accessCount": 1,
+      "lastAccessed": 1796299765404,
+      "type": "file"
     }
   ],
   "userDirectives": []

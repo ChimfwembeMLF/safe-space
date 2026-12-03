@@ -21,10 +21,98 @@
       "synthetic": true,
       "telemetry_status": "unmatched_stop",
       "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    },
+    {
+      "agent_id": "a2a923d08ec47cefb",
+      "agent_type": "untracked-native-fork",
+      "started_at": "2026-12-03T12:07:00.157Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-12-03T12:07:00.157Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    },
+    {
+      "agent_id": "a58affbeb60fdee97",
+      "agent_type": "untracked-native-fork",
+      "started_at": "2026-12-03T12:08:00.752Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-12-03T12:08:00.752Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    },
+    {
+      "agent_id": "a63d55e1266140c07",
+      "agent_type": "untracked-native-fork",
+      "started_at": "2026-12-03T12:08:55.533Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-12-03T12:08:55.533Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    },
+    {
+      "agent_id": "aa2b5312df3db0191",
+      "agent_type": "untracked-native-fork",
+      "started_at": "2026-12-03T12:09:34.949Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-12-03T12:09:34.949Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    },
+    {
+      "agent_id": "af05b1a4f9462c3e8",
+      "agent_type": "untracked-native-fork",
+      "started_at": "2026-12-03T12:10:56.196Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-12-03T12:10:56.196Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    },
+    {
+      "agent_id": "aa3b792896cb1718f",
+      "agent_type": "untracked-native-fork",
+      "started_at": "2026-12-03T12:16:11.531Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-12-03T12:16:11.531Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    },
+    {
+      "agent_id": "a34f3db439120c784",
+      "agent_type": "untracked-native-fork",
+      "started_at": "2026-12-03T12:17:03.841Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-12-03T12:17:03.841Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    },
+    {
+      "agent_id": "a5d26c8e6f6d6a78d",
+      "agent_type": "untracked-native-fork",
+      "started_at": "2026-12-03T12:22:27.542Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-12-03T12:22:27.542Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
     }
   ],
   "total_spawned": 0,
-  "total_completed": 2,
+  "total_completed": 10,
   "total_failed": 0,
-  "last_updated": "2026-12-03T12:05:51.780Z"
+  "last_updated": "2026-12-03T12:22:27.546Z"
 }

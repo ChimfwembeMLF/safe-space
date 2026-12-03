@@ -14,6 +14,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
+      TRUST_PROXY: ${TRUST_PROXY:-1}
       SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required}
       DB_HOST: db
       DB_PORT: 3306
