@@ -1,0 +1,54 @@
+# Safe Space — app + MySQL, for Dokploy (Compose service) or local `docker compose up`.
+#
+# Set the variables below in Dokploy → your Compose service → Environment.
+# Required: DB_PASSWORD, DB_ROOT_PASSWORD, SESSION_SECRET, SEED_ADMIN_PASSWORD.
+# Assign the domain in Dokploy → Domains → service "app", port 3000.
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: safe_space
+      DB_USER: ${DB_USER:-safespace}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@safespace.local}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?SEED_ADMIN_PASSWORD is required}
+      SEED_ADMIN_DISPLAY_NAME: ${SEED_ADMIN_DISPLAY_NAME:-Site Administrator}
+    expose:
+      - "3000"
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD is required}
+      # Creates the database and an app user with full rights on it only.
+      MYSQL_DATABASE: safe_space
+      MYSQL_USER: ${DB_USER:-safespace}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+    volumes:
+      - db-data:/var/lib/mysql
+      # Runs ONCE, only when the db-data volume is empty (first deploy).
+      - ./db/safe_space.sql:/docker-entrypoint-initdb.d/01-safe_space.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    # No published ports: the database is reachable only by the app container.
+
+volumes:
+  db-data:

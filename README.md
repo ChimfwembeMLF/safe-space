@@ -77,6 +77,41 @@ After the database is created, sign in as the administrator:
 **Change this password after the first sign-in.** (With Option B, the credentials come
 from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` in your `.env` instead.)
 
+## Deploying with Dokploy (Docker)
+
+The repo ships a `Dockerfile` and a `docker-compose.yml` that runs the app plus a
+MySQL 8.4 container with a persistent volume.
+
+1. In Dokploy, create a **Compose** service pointing at this repository
+   (compose path: `./docker-compose.yml`).
+2. Under **Environment**, set (generate each with `openssl rand -base64 32`):
+
+   ```env
+   SESSION_SECRET=<32+ random characters>
+   DB_PASSWORD=<random>
+   DB_ROOT_PASSWORD=<random>
+   SEED_ADMIN_EMAIL=admin@yourdomain.org
+   SEED_ADMIN_PASSWORD=<strong password>
+   ```
+
+3. Under **Domains**, add your domain → service `app`, port `3000`, HTTPS on.
+4. Deploy.
+
+What happens:
+
+- **First deploy:** MySQL imports `db/safe_space.sql` (schema + seed). This only runs
+  while the `db-data` volume is empty; redeploys keep your data.
+- **Every start:** `db/ensure-admin.js` creates the `SEED_ADMIN_EMAIL` admin if it is
+  missing, and replaces the admin password only while it is still the public default.
+  It never overwrites a password changed in the app, and never drops tables.
+- Sessions are stored in MySQL (`sessions` table), so users stay signed in across redeploys.
+- `GET /healthz` reports app + database health.
+
+> **Never run `npm run db:init` against production.** It drops and recreates every table.
+
+**Backups:** add a scheduled job in Dokploy (or on the host) such as
+`docker compose exec db sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" safe_space' > backup.sql`.
+
 ## Project structure
 
 ```
@@ -86,7 +121,8 @@ db/
   safe_space.sql       One-file importable database (schema + seed + admin)
   schema.sql           All 9 entities from the SRS (§7)
   seed.sql             Roles, sample resources, sample support contacts
-  init.js              Creates DB, applies schema+seed, hashes admin password
+  init.js              Local only: (re)creates DB, applies schema+seed — destructive
+  ensure-admin.js      Non-destructive admin bootstrap, run on container start
 middleware/
   auth.js              requireAuth / requireAdmin / view locals
   security.js          CSRF protection
@@ -94,6 +130,8 @@ models/index.js        Parameterised data-access helpers per entity
 routes/                One router per feature area
 views/                 EJS templates (layout, partials, pages)
 public/                CSS + client JS
+Dockerfile             Production image (node:20-alpine)
+docker-compose.yml     App + MySQL for Dokploy / local Docker
 ```
 
 ## Requirements coverage (first scaffold)

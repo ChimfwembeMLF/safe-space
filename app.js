@@ -3,6 +3,7 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const session = require('express-session');
+const MySQLStore = require('express-mysql-session')(session);
 const flash = require('connect-flash');
 const helmet = require('helmet');
 const methodOverride = require('method-override');
@@ -10,9 +11,21 @@ const expressLayouts = require('express-ejs-layouts');
 
 const { locals } = require('./middleware/auth');
 const { csrf } = require('./middleware/security');
+const pool = require('./config/db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const isProd = process.env.NODE_ENV === 'production';
+
+if (isProd && (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32)) {
+  console.error('SESSION_SECRET must be set to a random string of 32+ characters in production.');
+  process.exit(1);
+}
+
+// Behind a reverse proxy (Traefik on Dokploy) TLS ends at the proxy. Trusting
+// the first hop lets Express see HTTPS (required for `secure` cookies) and the
+// real client IP (used by the auth rate limiter).
+app.set('trust proxy', Number(process.env.TRUST_PROXY ?? 1));
 
 // --- View engine ---
 app.set('view engine', 'ejs');
@@ -38,16 +51,29 @@ app.use(express.json());
 app.use(methodOverride('_method'));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Liveness/readiness probe for the container platform.
+app.get('/healthz', async (req, res) => {
+  try {
+    await pool.query('SELECT 1');
+    res.json({ status: 'ok' });
+  } catch {
+    res.status(503).json({ status: 'db_unavailable' });
+  }
+});
+
 app.use(
   session({
     name: 'safespace.sid',
     secret: process.env.SESSION_SECRET || 'dev-secret-change-me',
+    // Sessions live in MySQL so they survive restarts/redeploys. The store
+    // creates its own `sessions` table on first run.
+    store: new MySQLStore({ createDatabaseTable: true }, pool),
     resave: false,
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production', // HTTPS in production (NFR-04)
+      secure: isProd, // HTTPS in production (NFR-04)
       maxAge: 1000 * 60 * 60 * 8, // 8 hours
     },
   })

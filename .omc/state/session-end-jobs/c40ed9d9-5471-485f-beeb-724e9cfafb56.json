@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "jobId": "fba4d50a-39ab-4967-81c4-b52552bd3a65",
+  "sessionId": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+  "scopeKey": "18de6c41f87ffb84cbb7da86b7b2e2ed230bd681b2fbabd360fe52ab23c39d2d",
+  "revision": 60,
+  "createdAt": "2026-12-03T12:01:39.551Z",
+  "updatedAt": "2026-12-03T12:02:10.742Z",
+  "producerGraceExpiresAt": "2026-12-03T12:02:09.552Z",
+  "bestEffortDeadlineAt": "2026-12-03T12:03:02.552Z",
+  "producers": {
+    "core": {
+      "state": "sealed",
+      "intentKey": "d18ee737b40ed29483c64abe5f8d1e345e0f1aed4710dfc694da5850e54f3bc8",
+      "payloadDigest": "d18ee737b40ed29483c64abe5f8d1e345e0f1aed4710dfc694da5850e54f3bc8",
+      "sealedAt": "2026-12-03T12:02:09.810Z",
+      "sealedBy": "recovery"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-12-03T12:01:39.551Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "febf6dba2f2536433960a07f7cedce72e946b43ced0896570df80f017b8914d2",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/743970027169/scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "ended_at": "2026-12-03T12:02:09.694Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-03T12:02:09.593Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "4b9de5fb-f2a8-4216-a8dd-3f3dad08c5ec",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:02:19.552Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:02:09.804Z"
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "1719cd1ef5b51e0269b78c4cb8c9308c9c1f7b82fd1c067fc034c060f23863f5",
+      "payload": {},
+      "budgetMs": 9000,
+      "completedAt": "2026-12-03T12:01:39.551Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "cee6ac31df545408e1e822247ac249b3f8182a98a5fe8e448ae3b251e55bdee1",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/743970027169/scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "ended_at": "2026-12-03T12:02:09.694Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-03T12:02:09.826Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "7dfbc957-88ec-4190-a86d-2f4286307afb",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:02:19.552Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:02:09.944Z"
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "1f1370c4ac056606059d517e2f106b602d8cbcb04587b3fcc5f3b9f89e649cd0",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/743970027169/scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "ended_at": "2026-12-03T12:02:09.694Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-03T12:02:09.956Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "b7ac814e-68b8-4364-a7f3-e0dd1232951d",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:02:19.552Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:02:10.071Z"
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "0b3a8b47c28b26d56aca004d4f572b96c118f16819c0d35162418816f9a5420a",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/743970027169/scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-03T12:02:10.087Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "ea6b9a04-d08a-408d-8e03-19268e61c367",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:02:19.552Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:02:10.215Z"
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "d068ede2655bf89e0c0950e087d0603d7dcf45538e94f20a654d08c6f4841895",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/743970027169/scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "ended_at": "2026-12-03T12:02:09.694Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-03T12:02:10.235Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "00e86bac-2a42-4a6d-bb8b-5c832322174d",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:02:19.552Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:02:10.346Z"
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "89c0438ff63097ce04beb60efb87292ff68a7af350a0ee331f3de9dbf42d62fc",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/743970027169/scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "ended_at": "2026-12-03T12:02:09.694Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-03T12:02:10.359Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "6ce4ef6e-939e-447a-83da-13302f421a21",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:02:19.552Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:02:10.469Z"
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "31fe8f6e1cf204e27006de511df257326fdd98655122ca437013e8779ffc735b",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/743970027169/scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "ended_at": "2026-12-03T12:02:09.694Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-03T12:02:10.483Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "bcbd85de-500f-4c4a-a863-1ba2e53c482c",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:02:19.552Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:02:10.588Z"
+    },
+    "spawn-next": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "408951e1348d4a381fd7b22db242636c91151ee01597146cf28243ae3875d0be",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/c40ed9d9-5471-485f-beeb-724e9cfafb56.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/743970027169/scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-03T12:02:10.602Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "408bac17-8d91-4a95-89ab-b7c8c42f73c7",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:02:19.552Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:02:10.710Z"
+    }
+  },
+  "owner": null,
+  "phase": "complete",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-12-03T12:02:10.726Z",
+    "ownerNonce": "68167d34-06a7-44c4-8f62-43366d16f0b6"
+  },
+  "completion": {
+    "completedAt": "2026-12-03T12:02:10.726Z",
+    "terminalDigest": "a4a155de1949d0d12dbb59617fc1a67bf62d641e6b68db1e0602f118d3507dbe",
+    "terminalRevision": 59
+  }
+}

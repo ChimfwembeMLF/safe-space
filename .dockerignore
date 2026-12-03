@@ -1,0 +1,16 @@
+node_modules
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.omc
+.yarn
+.pnp.cjs
+.pnp.loader.mjs
+yarn.lock
+*.log
+.DS_Store
+Dockerfile
+docker-compose*.yml
+*.md

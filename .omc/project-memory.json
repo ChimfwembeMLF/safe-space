@@ -1,0 +1,139 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1796299298853,
+  "projectRoot": "/Users/kangwa/Documents/clients/safe-space",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "express",
+        "version": "4.19.2",
+        "category": "backend"
+      }
+    ],
+    "packageManager": "yarn",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": "yarn dev",
+    "scripts": {
+      "start": "node app.js",
+      "dev": "node --watch app.js",
+      "db:init": "node db/init.js"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "public"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "config": {
+      "path": "config",
+      "purpose": "Configuration files",
+      "fileCount": 1,
+      "lastAccessed": 1796299298836,
+      "keyFiles": [
+        "db.js"
+      ]
+    },
+    "db": {
+      "path": "db",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1796299298842,
+      "keyFiles": [
+        "init.js",
+        "safe_space.sql",
+        "schema.sql",
+        "seed.sql"
+      ]
+    },
+    "middleware": {
+      "path": "middleware",
+      "purpose": "Middleware",
+      "fileCount": 2,
+      "lastAccessed": 1796299298843,
+      "keyFiles": [
+        "auth.js",
+        "security.js"
+      ]
+    },
+    "models": {
+      "path": "models",
+      "purpose": "Data models",
+      "fileCount": 1,
+      "lastAccessed": 1796299298844,
+      "keyFiles": [
+        "index.js"
+      ]
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 0,
+      "lastAccessed": 1796299298845,
+      "keyFiles": []
+    },
+    "routes": {
+      "path": "routes",
+      "purpose": "Route handlers",
+      "fileCount": 10,
+      "lastAccessed": 1796299298845,
+      "keyFiles": [
+        "admin.js",
+        "auth.js",
+        "checkins.js",
+        "community.js",
+        "contact.js"
+      ]
+    },
+    "views": {
+      "path": "views",
+      "purpose": "View templates",
+      "fileCount": 6,
+      "lastAccessed": 1796299298845,
+      "keyFiles": [
+        "403.ejs",
+        "404.ejs",
+        "500.ejs",
+        "guidelines.ejs",
+        "index.ejs"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "db/ensure-admin.js",
+      "accessCount": 1,
+      "lastAccessed": 1796299435417,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}
