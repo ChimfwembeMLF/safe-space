@@ -3,7 +3,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const rateLimit = require('express-rate-limit');
 const { body, validationResult } = require('express-validator');
-const { Users, Roles } = require('../models');
+const { Users, Roles, Activity } = require('../models');
 const { redirectIfAuthenticated } = require('../middleware/auth');
 
 const router = express.Router();
@@ -91,7 +91,8 @@ router.post(
         displayName: user.display_name,
         role: user.role,
       };
-      const dest = req.session.returnTo || '/dashboard';
+      await Activity.logLogin(user.id);
+      const dest = req.session.returnTo || (user.role === 'admin' ? '/admin' : '/dashboard');
       delete req.session.returnTo;
       req.flash('success', `Welcome back, ${user.display_name}.`);
       res.redirect(dest);

@@ -1,0 +1,16 @@
+<%# Renders a message and its replies. Expects: message, replies, viewer ('user' | 'admin'). %>
+<ol class="thread">
+  <li class="bubble from-user">
+    <p class="bubble-meta"><strong><%= viewer === 'user' ? 'You' : message.name %></strong> · <%= message.created_at %></p>
+    <% message.body.split(/\n\n+/).forEach((para) => { %><p><%= para %></p><% }) %>
+  </li>
+  <% replies.forEach((r) => { %>
+    <li class="bubble <%= r.from_admin ? 'from-admin' : 'from-user' %>">
+      <p class="bubble-meta">
+        <strong><%= r.from_admin ? (viewer === 'admin' ? (r.display_name || 'Admin') : 'Safe Space team') : (viewer === 'user' ? 'You' : message.name) %></strong>
+        · <%= r.created_at %>
+      </p>
+      <% r.body.split(/\n\n+/).forEach((para) => { %><p><%= para %></p><% }) %>
+    </li>
+  <% }) %>
+</ol>

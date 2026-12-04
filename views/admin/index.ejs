@@ -1,8 +1,142 @@
-<h1>Administration</h1>
-<p class="lead">Manage the platform's content, accounts and safety.</p>
-<div class="grid grid-2">
-  <a class="card" href="/admin/resources"><h3>Resources</h3><p class="meta">Create, edit, publish and archive educational content.</p></a>
-  <a class="card" href="/admin/support"><h3>Support directory</h3><p class="meta">Maintain verified support contacts and verification dates.</p></a>
-  <a class="card" href="/admin/users"><h3>Accounts</h3><p class="meta">View accounts and apply access restrictions.</p></a>
-  <a class="card" href="/moderation"><h3>Moderation</h3><p class="meta">Review reports and record moderation actions.</p></a>
+<%
+  const PAGE_NAMES = {
+    '/': 'Home', '/resources': 'Resources (list)', '/community': 'Community (list)',
+    '/community/new': 'Community — new post', '/support': 'Support directory',
+    '/support/crisis': 'Get help now', '/contact': 'Contact', '/messages': 'Messages',
+    '/dashboard': 'User dashboard', '/checkins': 'Check-ins', '/auth/login': 'Sign in',
+    '/auth/register': 'Create account', '/auth/forgot': 'Forgot password',
+    '/privacy': 'Privacy notice', '/guidelines': 'Community guidelines',
+  };
+  const pageName = (p) => p.resource_title ? 'Article: ' + p.resource_title
+    : p.post_title ? 'Post: ' + p.post_title
+    : PAGE_NAMES[p.path] || p.path;
+  const max = (key) => Math.max(1, ...daily.map((d) => d[key]));
+  const pct = (n, m) => Math.round((n / m) * 100);
+  const moodTotal = moods.reduce((a, m) => a + m.n, 0);
+  const MOOD_LABELS = { very_low: 'Very low', low: 'Low', okay: 'Okay', good: 'Good', great: 'Great' };
+  const o = overview;
+%>
+<%- include('_nav') %>
+
+<div class="toolbar">
+  <div>
+    <h1 style="margin:0">Admin dashboard</h1>
+    <p class="meta" style="margin:0">Platform activity. All figures are counts — no individual's check-ins or browsing are shown.</p>
+  </div>
 </div>
+
+<section class="kpis" aria-label="Key figures">
+  <div class="kpi">
+    <span class="kpi-label">Visitors today</span>
+    <span class="kpi-value"><%= o.visitors.today %></span>
+    <span class="kpi-sub"><%= o.visitors.visits7 %> visits · <%= o.visitors.views7 %> page views (7 days)</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-label">Members signed in</span>
+    <span class="kpi-value"><%= o.logins.users7 %></span>
+    <span class="kpi-sub">last 7 days · <%= o.logins.users30 %> in 30 days · <%= o.logins.usersToday %> today</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-label">Members checking in</span>
+    <span class="kpi-value"><%= o.checkins.users7 %></span>
+    <span class="kpi-sub">last 7 days · <%= o.checkins.total30 %> check-ins by <%= o.checkins.users30 %> members in 30 days</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-label">Accounts</span>
+    <span class="kpi-value"><%= o.members.total %></span>
+    <span class="kpi-sub"><%= o.members.new30 %> new in 30 days · <%= o.members.restricted %> restricted</span>
+  </div>
+  <a class="kpi kpi-link <%= o.messages.unread ? 'kpi-alert' : '' %>" href="/admin/messages?status=open">
+    <span class="kpi-label">Messages awaiting reply</span>
+    <span class="kpi-value"><%= o.messages.open %></span>
+    <span class="kpi-sub"><%= o.messages.unread %> with new activity</span>
+  </a>
+  <a class="kpi kpi-link <%= o.reports.open ? 'kpi-alert' : '' %>" href="/moderation">
+    <span class="kpi-label">Open reports</span>
+    <span class="kpi-value"><%= o.reports.open %></span>
+    <span class="kpi-sub">in the moderation queue</span>
+  </a>
+</section>
+
+<h2>Last 14 days</h2>
+<div class="table-scroll">
+  <table class="activity">
+    <thead><tr><th>Day</th><th>Visitors</th><th>Page views</th><th>Members signed in</th><th>Check-ins</th></tr></thead>
+    <tbody>
+      <% daily.slice().reverse().forEach((d) => { %>
+        <tr>
+          <td class="meta"><%= d.date %></td>
+          <% ['visitors', 'views', 'signins', 'checkins'].forEach((k) => { %>
+            <td><span class="bar-cell"><span class="bar" style="width: <%= pct(d[k], max(k)) %>%"></span><span class="bar-num"><%= d[k] %></span></span></td>
+          <% }) %>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="toolbar" style="margin-top:2rem">
+  <h2 style="margin:0">Most visited pages</h2>
+  <div class="segmented" role="group" aria-label="Period">
+    <% periods.forEach((p) => { %>
+      <a href="/admin?days=<%= p %>" class="<%= p === days ? 'active' : '' %>" <%= p === days ? 'aria-current=true' : '' %>><%= p %> days</a>
+    <% }) %>
+  </div>
+</div>
+<div class="grid admin-split">
+  <div>
+    <% if (topPages.length === 0) { %>
+      <p class="meta">No page views recorded in this period yet.</p>
+    <% } else { %>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Page</th><th>Views</th><th>Visits</th><th>By members</th></tr></thead>
+          <tbody>
+            <% topPages.forEach((p) => { %>
+              <tr>
+                <td><a href="<%= p.path %>"><%= pageName(p) %></a></td>
+                <td><%= p.views %></td>
+                <td><%= p.visitors %></td>
+                <td class="meta"><%= pct(Number(p.member_views), Number(p.views)) %>%</td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+  <div class="card">
+    <h3>Mood check-ins (<%= days %> days)</h3>
+    <% if (moodTotal === 0) { %>
+      <p class="meta">No check-ins in this period.</p>
+    <% } else { %>
+      <ul class="mood-bars">
+        <% moods.forEach((m) => { %>
+          <li>
+            <span class="mood-label"><%= MOOD_LABELS[m.mood] %></span>
+            <span class="bar-cell"><span class="bar mood-<%= m.mood %>" style="width: <%= pct(m.n, moodTotal) %>%"></span><span class="bar-num"><%= m.n %></span></span>
+          </li>
+        <% }) %>
+      </ul>
+      <p class="meta"><%= moodTotal %> check-ins. A rise in "very low" may be a cue to review crisis signposting.</p>
+    <% } %>
+  </div>
+</div>
+
+<div class="toolbar" style="margin-top:2rem">
+  <h2 style="margin:0">Messages awaiting reply</h2>
+  <a href="/admin/messages">Open inbox →</a>
+</div>
+<% if (inbox.length === 0) { %>
+  <p class="meta">No open messages.</p>
+<% } else { %>
+  <ul class="message-list">
+    <% inbox.forEach((m) => { %>
+      <li class="card <%= m.admin_unread ? 'unread' : '' %>">
+        <a href="/admin/messages/<%= m.id %>"><strong><%= m.subject %></strong></a>
+        <% if (m.admin_unread) { %><span class="badge">New</span><% } %>
+        <p class="meta"><%= m.name %><%= m.user_id ? '' : ' (no account)' %> · <%= m.updated_at %></p>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>

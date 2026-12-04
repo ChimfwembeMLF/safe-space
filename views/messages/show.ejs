@@ -1,0 +1,22 @@
+<p class="meta"><a href="/messages">← All messages</a></p>
+<h1><%= message.subject %></h1>
+<p class="meta"><span class="status status-<%= message.status %>"><%= message.status === 'answered' ? 'Replied' : message.status === 'open' ? 'Waiting for reply' : 'Closed' %></span></p>
+
+<%- include('../partials/thread', { message, replies, viewer: 'user' }) %>
+
+<% if (message.status === 'closed') { %>
+  <p class="meta">This conversation is closed. Need something else? <a href="/contact">Send a new message</a>.</p>
+<% } else { %>
+  <% if (errors.length) { %>
+    <div class="errors"><ul><% errors.forEach((e) => { %><li><%= e.msg %></li><% }) %></ul></div>
+  <% } %>
+  <form action="/messages/<%= message.id %>/reply" method="post" class="reply-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field">
+      <label for="body">Add a message</label>
+      <textarea id="body" name="body" maxlength="5000" required><%= typeof draft !== 'undefined' ? draft : '' %></textarea>
+    </div>
+    <button type="submit" class="btn">Send</button>
+  </form>
+<% } %>
+<div class="callout warn">If you are in danger right now, don't wait for a reply — see <a href="/support/crisis">Get help now</a>.</div>

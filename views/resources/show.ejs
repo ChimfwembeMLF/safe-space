@@ -1,5 +1,5 @@
 <p class="meta"><a href="/resources">← All resources</a></p>
-<span class="tag"><%= resource.category %></span>
+<span class="tag"><%= resource.category.replace(/-/g, ' ') %></span> <span class="meta"><%= resource.minutes %> min read</span>
 <h1><%= resource.title %></h1>
 <% if (resource.summary) { %><p class="lead"><%= resource.summary %></p><% } %>
 <article class="card">
@@ -9,3 +9,13 @@
 </article>
 <div class="callout warn">If you are struggling, you don't have to cope alone.
   Visit <a href="/support">Support</a> or <a href="/support/crisis">Get help now</a>.</div>
+
+<% if (related.length) { %>
+  <h2>Related guides</h2>
+  <div class="grid grid-3">
+    <% related.forEach((r) => { %>
+      <article class="card"><h3><a href="/resources/<%= r.id %>"><%= r.title %></a></h3><p class="meta"><%= r.summary || '' %></p></article>
+    <% }) %>
+  </div>
+<% } %>
+<p class="meta" style="margin-top:2rem"><a href="/resources#tools">Try a quick breathing or grounding exercise →</a></p>

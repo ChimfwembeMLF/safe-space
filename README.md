@@ -104,6 +104,8 @@ What happens:
 - **Every start:** `db/ensure-admin.js` creates the `SEED_ADMIN_EMAIL` admin if it is
   missing, and replaces the admin password only while it is still the public default.
   It never overwrites a password changed in the app, and never drops tables.
+- **Every start:** `db/migrate.js` creates any missing tables (messages, sign-in and
+  page-view statistics). It only adds tables, so it is safe on a live database.
 - Sessions are stored in MySQL (`sessions` table), so users stay signed in across redeploys.
 - `GET /healthz` reports app + database health.
 
@@ -136,6 +138,7 @@ db/
   seed.sql             Roles, sample resources, sample support contacts
   init.js              Local only: (re)creates DB, applies schema+seed — destructive
   ensure-admin.js      Non-destructive admin bootstrap, run on container start
+  migrate.js           Additive migrations, run on app start (npm run db:migrate)
   seed-content.js      Idempotent content seeder (npm run db:seed / db:seed:demo)
   seed-data.js         Articles, support contacts and demo community content
 middleware/
@@ -161,14 +164,15 @@ docker-compose.yml     App + MySQL for Dokploy / local Docker
 | FR-09/10 Reporting + moderation | `routes/community.js`, `routes/moderation.js` |
 | FR-11 Crisis info (no login) | `routes/support.js` + persistent banner |
 | FR-12 Support directory + verify dates | `routes/support.js`, `routes/admin.js` |
-| FR-13 Contact (stub) | `routes/contact.js` |
+| FR-13 Contact + admin replies | `routes/contact.js`, `routes/messages.js`, `routes/admin.js` |
+| Admin activity dashboard (anonymous page views, sign-ins, check-ins) | `routes/admin.js`, `middleware/analytics.js` |
 | FR-15/16 Accounts, privacy/guidelines pages | `routes/admin.js`, `routes/index.js` |
 | NFR-01/02/04/09 hashing, RBAC, HTTPS cookie, safe errors | `app.js`, middleware |
 
 ## Known stubs (next phases)
 
 - Password-reset email delivery (token flow is stubbed).
-- Contact-form message storage/delivery.
+- Email delivery for replies to visitors without an account (admins reply by email for now).
 - Pagination, search, and richer admin dashboards.
 - Support-personnel role screens (role exists; screens are admin-only for now).
 

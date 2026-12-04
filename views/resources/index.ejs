@@ -1,19 +1,83 @@
 <h1>Resources</h1>
-<p class="lead">Educational information on mental health and well-being. This content is for learning and
-  support — it is not a diagnosis or a substitute for professional care.</p>
+<p class="lead">Practical, plain-language guides on mental health and well-being, plus quick exercises you can
+  use right now. For learning and support — not a diagnosis or a substitute for professional care.</p>
 
-<% if (resources.length === 0) { %>
-  <p class="meta">No resources have been published yet.</p>
-<% } else { %>
-  <% categories.forEach((cat) => { %>
-    <h2 style="text-transform: capitalize"><%= cat %></h2>
-    <div class="grid grid-3">
-      <% resources.filter((r) => r.category === cat).forEach((r) => { %>
-        <article class="card">
-          <h3><a href="/resources/<%= r.id %>"><%= r.title %></a></h3>
-          <p class="meta"><%= r.summary || '' %></p>
-        </article>
-      <% }) %>
-    </div>
+<form class="filter-bar" method="get" action="/resources" role="search">
+  <label class="visually-hidden" for="q">Search resources</label>
+  <input type="search" id="q" name="q" value="<%= q %>" placeholder="Search, e.g. sleep, exams, grief">
+  <% if (category) { %><input type="hidden" name="category" value="<%= category %>"><% } %>
+  <button class="btn btn-small" type="submit">Search</button>
+</form>
+
+<nav class="chips" aria-label="Filter by topic">
+  <a href="/resources<%= q ? '?q=' + encodeURIComponent(q) : '' %>" class="chip <%= !category ? 'active' : '' %>">All topics <span><%= total %></span></a>
+  <% categories.forEach((c) => { %>
+    <a href="/resources?category=<%= encodeURIComponent(c.name) %><%= q ? '&q=' + encodeURIComponent(q) : '' %>"
+       class="chip <%= category === c.name ? 'active' : '' %>"><%= c.name.replace(/-/g, ' ') %> <span><%= c.count %></span></a>
   <% }) %>
+</nav>
+
+<% if (!q && !category && popular.length) { %>
+  <h2>Most read this month</h2>
+  <ol class="popular">
+    <% popular.forEach((r, i) => { %>
+      <li>
+        <span class="popular-rank"><%= i + 1 %></span>
+        <div>
+          <a href="/resources/<%= r.id %>"><strong><%= r.title %></strong></a>
+          <p class="meta"><%= r.summary || '' %></p>
+        </div>
+      </li>
+    <% }) %>
+  </ol>
 <% } %>
+
+<h2><%= q || category ? 'Results' : 'All guides' %></h2>
+<% if (q || category) { %>
+  <p class="meta"><%= resources.length %> guide<%= resources.length === 1 ? '' : 's' %>
+    <%= q ? 'matching "' + q + '"' : '' %><%= category ? ' in ' + category.replace(/-/g, ' ') : '' %>.
+    <a href="/resources">Show all</a></p>
+<% } %>
+<% if (resources.length === 0) { %>
+  <p class="meta"><%= total ? 'No guides match. Try a different word or topic.' : 'No resources have been published yet.' %></p>
+<% } else { %>
+  <div class="grid grid-3">
+    <% resources.forEach((r) => { %>
+      <article class="card resource-card">
+        <span class="tag"><%= r.category.replace(/-/g, ' ') %></span>
+        <h3><a href="/resources/<%= r.id %>"><%= r.title %></a></h3>
+        <p class="meta"><%= r.summary || '' %></p>
+        <p class="meta reading-time"><%= r.minutes %> min read</p>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+
+<h2 id="tools">Quick tools</h2>
+<p class="meta">Short exercises to help you steady yourself when things feel like too much.</p>
+<div class="grid grid-2">
+  <section class="card tool" aria-labelledby="breathe-title" data-breathing>
+    <h3 id="breathe-title">Calm breathing</h3>
+    <p class="meta">Breathe in for 4, hold for 2, breathe out for 6. Try it for a minute.</p>
+    <div class="breath-circle" aria-hidden="true"><span></span></div>
+    <p class="breath-cue" aria-live="polite">Press start when you're ready.</p>
+    <button type="button" class="btn btn-small" data-breathing-toggle>Start</button>
+    <noscript><p class="meta">Count slowly: in through your nose for 4, hold for 2, out through your mouth for 6. Repeat 6 times.</p></noscript>
+  </section>
+  <section class="card tool" aria-labelledby="ground-title">
+    <h3 id="ground-title">5-4-3-2-1 grounding</h3>
+    <p class="meta">When anxiety rises, bring yourself back to the present by noticing:</p>
+    <ol class="grounding">
+      <li><strong>5</strong> things you can see</li>
+      <li><strong>4</strong> things you can touch</li>
+      <li><strong>3</strong> things you can hear</li>
+      <li><strong>2</strong> things you can smell</li>
+      <li><strong>1</strong> thing you can taste</li>
+    </ol>
+  </section>
+</div>
+
+<div class="callout" style="margin-top:2rem">
+  Can't find what you need? <a href="/contact">Ask the Safe Space team</a> or browse the
+  <a href="/support">support directory</a>.
+</div>

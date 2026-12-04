@@ -1,0 +1,25 @@
+<div class="toolbar">
+  <h1 style="margin:0">Your messages</h1>
+  <a class="btn" href="/contact">New message</a>
+</div>
+<p class="meta">Conversations with the Safe Space team. Only you and the administrators can see them.</p>
+
+<% if (messages.length === 0) { %>
+  <div class="card">
+    <p>You haven't sent any messages yet.</p>
+    <p class="meta">If you need help finding support or have a question, <a href="/contact">send us a message</a>.</p>
+  </div>
+<% } else { %>
+  <ul class="message-list">
+    <% messages.forEach((m) => { %>
+      <li class="card <%= m.user_unread ? 'unread' : '' %>">
+        <a href="/messages/<%= m.id %>"><strong><%= m.subject %></strong></a>
+        <% if (m.user_unread) { %><span class="badge">New reply</span><% } %>
+        <p class="meta">
+          <span class="status status-<%= m.status %>"><%= m.status === 'answered' ? 'Replied' : m.status === 'open' ? 'Waiting for reply' : 'Closed' %></span>
+          · <%= m.reply_count %> repl<%= m.reply_count == 1 ? 'y' : 'ies' %> · updated <%= m.updated_at %>
+        </p>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>

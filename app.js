@@ -12,6 +12,8 @@ const expressLayouts = require('express-ejs-layouts');
 const { locals } = require('./middleware/auth');
 const { csrf } = require('./middleware/security');
 const pool = require('./config/db');
+const { migrate } = require('./db/migrate');
+const { trackPageViews, messageBadges } = require('./middleware/analytics');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -95,6 +97,8 @@ app.use((req, res, next) => {
 });
 
 app.use(csrf);
+app.use(trackPageViews);
+app.use(messageBadges);
 
 // --- Routes ---
 app.use('/', require('./routes/index'));
@@ -105,6 +109,7 @@ app.use('/checkins', require('./routes/checkins'));
 app.use('/community', require('./routes/community'));
 app.use('/support', require('./routes/support'));
 app.use('/contact', require('./routes/contact'));
+app.use('/messages', require('./routes/messages'));
 app.use('/moderation', require('./routes/moderation'));
 app.use('/admin', require('./routes/admin'));
 
@@ -120,8 +125,16 @@ app.use((err, req, res, next) => {
   res.status(500).render('500', { title: 'Something went wrong' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Safe Space running at http://localhost:${PORT}`);
-});
+// Apply additive schema migrations, then start listening. If the database is
+// not reachable yet, start anyway so /healthz can report it; the migration is
+// retried on the next start.
+migrate()
+  .then(() => console.log('✓ Database migrations applied'))
+  .catch((err) => console.error('✗ Database migrations failed:', err.message))
+  .finally(() => {
+    app.listen(PORT, () => {
+      console.log(`Safe Space running at http://localhost:${PORT}`);
+    });
+  });
 
 module.exports = app;

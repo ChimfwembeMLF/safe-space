@@ -424,4 +424,26 @@ const demoModeration = {
   },
 };
 
-module.exports = { legacyResourceBodies, resources, supportContacts, demoUsers, demoPosts, demoCheckins, demoModeration };
+// Conversations with the admins. One answered, one waiting for a reply.
+const demoMessages = [
+  {
+    user: 'naledi',
+    subject: 'Looking for a counsellor near me',
+    body: "Hi, I've been having panic attacks on my way to work. Do you know where I can talk to a counsellor in Lusaka? I don't know where to start.",
+    hoursAgo: 230,
+    replies: [
+      { fromAdmin: true, hoursAgo: 200, body: "Hi Naledi, thank you for reaching out — that took courage. A good first step is your nearest clinic or the University Teaching Hospital, where a health worker can refer you to counselling. Lifeline Zambia also offers free, confidential telephone support. The 'Coping with Anxiety' guide has techniques you can use on the bus in the meantime." },
+      { fromAdmin: false, hoursAgo: 180, body: 'Thank you so much. I have booked an appointment at the clinic for next week.' },
+      { fromAdmin: true, hoursAgo: 170, body: "That's great to hear. We're here if you need anything else." },
+    ],
+  },
+  {
+    user: 'mwila',
+    subject: 'Can I delete my old check-ins?',
+    body: "I'd like to remove some check-ins from last year. Is that possible, and is anything kept after I delete them?",
+    hoursAgo: 30,
+    replies: [],
+  },
+];
+
+module.exports = { demoMessages, legacyResourceBodies, resources, supportContacts, demoUsers, demoPosts, demoCheckins, demoModeration };

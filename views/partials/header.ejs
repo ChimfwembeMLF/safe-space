@@ -7,9 +7,13 @@
       <a href="/support" class="<%= currentPath === '/support' ? 'active' : '' %>">Support</a>
       <a href="/contact" class="<%= currentPath.startsWith('/contact') ? 'active' : '' %>">Contact</a>
       <% if (isAuthenticated) { %>
-        <a href="/checkins">Check-ins</a>
-        <a href="/dashboard">Dashboard</a>
-        <% if (isAdmin) { %><a href="/admin" class="admin-link">Admin</a><% } %>
+        <a href="/checkins" class="<%= currentPath.startsWith('/checkins') ? 'active' : '' %>">Check-ins</a>
+        <a href="/dashboard" class="<%= currentPath.startsWith('/dashboard') ? 'active' : '' %>">Dashboard</a>
+        <% if (isAdmin) { %>
+          <a href="/admin" class="admin-link <%= currentPath.startsWith('/admin') || currentPath.startsWith('/moderation') ? 'active' : '' %>">Admin<% if (adminUnreadMessages) { %> <span class="badge" aria-label="<%= adminUnreadMessages %> messages need attention"><%= adminUnreadMessages %></span><% } %></a>
+        <% } else { %>
+          <a href="/messages" class="<%= currentPath.startsWith('/messages') ? 'active' : '' %>">Messages<% if (unreadMessages) { %> <span class="badge" aria-label="<%= unreadMessages %> new <%= unreadMessages === 1 ? 'reply' : 'replies' %>"><%= unreadMessages %></span><% } %></a>
+        <% } %>
         <form action="/auth/logout?_method=POST" method="post" class="inline-form">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <button type="submit" class="link-button">Sign out</button>

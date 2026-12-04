@@ -1,31 +1,60 @@
-<h1>Manage accounts</h1>
+<%- include('_nav') %>
+<h1>Accounts</h1>
 <p class="meta">Apply access restrictions only where justified and documented (FR-15).</p>
+
+<section class="kpis kpis-compact" aria-label="Account summary">
+  <div class="kpi"><span class="kpi-label">Total</span><span class="kpi-value"><%= summary.total %></span></div>
+  <div class="kpi"><span class="kpi-label">Active</span><span class="kpi-value"><%= summary.active %></span></div>
+  <div class="kpi"><span class="kpi-label">Restricted</span><span class="kpi-value"><%= summary.restricted %></span></div>
+  <div class="kpi"><span class="kpi-label">Signed in (30 days)</span><span class="kpi-value"><%= summary.signedIn30 %></span></div>
+  <div class="kpi"><span class="kpi-label">Never signed in</span><span class="kpi-value"><%= summary.neverSignedIn %></span></div>
+</section>
+
+<form class="filter-bar" method="get" action="/admin/users" role="search">
+  <label class="visually-hidden" for="q">Search accounts</label>
+  <input type="search" id="q" name="q" value="<%= q %>" placeholder="Search by name or email">
+  <label class="visually-hidden" for="role">Role</label>
+  <select id="role" name="role">
+    <option value="">All roles</option>
+    <% ['user', 'support', 'admin'].forEach((r) => { %>
+      <option value="<%= r %>" <%= role === r ? 'selected' : '' %>><%= r %></option>
+    <% }) %>
+  </select>
+  <button class="btn btn-small" type="submit">Filter</button>
+  <% if (q || role) { %><a href="/admin/users" class="meta">Clear</a><% } %>
+</form>
+
 <% if (users.length === 0) { %>
-  <p class="meta">No accounts yet.</p>
+  <p class="meta">No accounts match.</p>
 <% } else { %>
-  <table>
-    <thead><tr><th>Display name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Action</th></tr></thead>
-    <tbody>
-      <% users.forEach((u) => { %>
-        <tr>
-          <td><%= u.display_name %></td>
-          <td class="meta"><%= u.email %></td>
-          <td><span class="tag"><%= u.role %></span></td>
-          <td><%= u.is_active ? 'Active' : 'Restricted' %></td>
-          <td class="meta"><%= u.created_at %></td>
-          <td>
-            <% if (u.role !== 'admin') { %>
-              <form action="/admin/users/<%= u.id %>/active" method="post" class="inline-form">
-                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                <input type="hidden" name="active" value="<%= u.is_active ? '0' : '1' %>">
-                <button class="link-button" type="submit"><%= u.is_active ? 'Restrict' : 'Reactivate' %></button>
-              </form>
-            <% } else { %>
-              <span class="meta">—</span>
-            <% } %>
-          </td>
-        </tr>
-      <% }) %>
-    </tbody>
-  </table>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Member</th><th>Role</th><th>Status</th><th>Last sign-in</th><th>Sign-ins (30d)</th><th>Posts / comments</th><th>Joined</th><th>Action</th></tr></thead>
+      <tbody>
+        <% users.forEach((u) => { %>
+          <tr>
+            <td><strong><%= u.display_name %></strong><br><span class="meta"><%= u.email %></span></td>
+            <td><span class="tag"><%= u.role %></span></td>
+            <td><span class="status <%= u.is_active ? 'status-answered' : 'status-closed' %>"><%= u.is_active ? 'Active' : 'Restricted' %></span></td>
+            <td class="meta"><%= u.last_login || 'Never' %></td>
+            <td><%= u.logins30 %></td>
+            <td><%= u.posts %> / <%= u.comments %></td>
+            <td class="meta"><%= String(u.created_at).slice(0, 10) %></td>
+            <td>
+              <% if (u.role !== 'admin') { %>
+                <form action="/admin/users/<%= u.id %>/active" method="post" class="inline-form"
+                      data-confirm="<%= u.is_active ? 'Restrict this account? They will not be able to sign in.' : 'Reactivate this account?' %>">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="active" value="<%= u.is_active ? '0' : '1' %>">
+                  <button class="link-button" type="submit"><%= u.is_active ? 'Restrict' : 'Reactivate' %></button>
+                </form>
+              <% } else { %>
+                <span class="meta">—</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
 <% } %>

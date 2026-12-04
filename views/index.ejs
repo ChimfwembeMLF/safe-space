@@ -1,9 +1,13 @@
 <section class="hero">
   <h1>A calmer place to understand your mental health.</h1>
-  <p class="lead">Safe Space offers reliable educational resources, private well-being check-ins,
-    moderated peer support and verified information on where to find help.</p>
+  <p class="lead">Learn about what you're feeling, keep track of your mood in private, talk with people who
+    understand, and find verified help when you need it.</p>
   <div class="actions">
-    <a class="btn" href="/resources">Explore resources</a>
+    <% if (isAuthenticated) { %>
+      <a class="btn" href="/dashboard">Go to your dashboard</a>
+    <% } else { %>
+      <a class="btn" href="/auth/register">Create a free account</a>
+    <% } %>
     <a class="btn btn-secondary" href="/support/crisis">Get help now</a>
   </div>
 </section>
@@ -18,24 +22,56 @@
   </div>
 <% } %>
 
-<h2>Featured resources</h2>
-<% if (resources.length === 0) { %>
-  <p class="meta">No resources have been published yet.</p>
+<h2>What you can do here</h2>
+<div class="grid grid-2 steps">
+  <a class="card step" href="/resources">
+    <span class="step-num">1</span>
+    <div><h3>Learn</h3><p class="meta">Plain-language guides on stress, anxiety, sleep, grief and more — and quick
+      breathing and grounding exercises.</p></div>
+  </a>
+  <a class="card step" href="/checkins">
+    <span class="step-num">2</span>
+    <div><h3>Check in</h3><p class="meta">Record how you feel and notice patterns over time. Only you can see your
+      check-ins.</p></div>
+  </a>
+  <a class="card step" href="/community">
+    <span class="step-num">3</span>
+    <div><h3>Connect</h3><p class="meta">Share and support others in a moderated community — anonymously if you
+      prefer.</p></div>
+  </a>
+  <a class="card step" href="/contact">
+    <span class="step-num">4</span>
+    <div><h3>Talk to us</h3><p class="meta">Message the Safe Space team for help finding support. Members get
+      replies right here.</p></div>
+  </a>
+</div>
+
+<div class="toolbar" style="margin-top:2rem">
+  <h2 style="margin:0">Recently in the community</h2>
+  <a href="/community">See all discussions →</a>
+</div>
+<% if (recentPosts.length === 0) { %>
+  <p class="meta">No discussions yet. <a href="/community">Start the first one.</a></p>
 <% } else { %>
   <div class="grid grid-3">
-    <% resources.forEach((r) => { %>
-      <article class="card">
-        <span class="tag"><%= r.category %></span>
-        <h3><a href="/resources/<%= r.id %>"><%= r.title %></a></h3>
-        <p class="meta"><%= r.summary || '' %></p>
+    <% recentPosts.forEach((p) => { %>
+      <article class="card post-preview">
+        <h3><a href="/community/<%= p.id %>"><%= p.title %></a></h3>
+        <p class="meta"><%= p.body.length > 140 ? p.body.slice(0, 140).trim() + '…' : p.body %></p>
+        <p class="meta">by <%= p.display_mode === 'anonymous' ? 'Anonymous' : p.display_name %> ·
+          <%= p.comment_count %> repl<%= p.comment_count == 1 ? 'y' : 'ies' %></p>
       </article>
     <% }) %>
   </div>
 <% } %>
 
-<h2>How Safe Space helps</h2>
-<div class="grid grid-3">
-  <div class="card"><h3>Learn</h3><p class="meta">Clear, non-judgemental information about stress, anxiety, well-being and self-care.</p></div>
-  <div class="card"><h3>Reflect</h3><p class="meta">Private check-ins to notice how you feel over time. Visible only to you.</p></div>
-  <div class="card"><h3>Connect</h3><p class="meta">Moderated, anonymous-friendly discussion with a supportive community.</p></div>
-</div>
+<section class="card pause">
+  <div>
+    <h2 style="margin-top:0">Take a minute for yourself</h2>
+    <p class="meta">Feeling tense right now? A one-minute breathing exercise can help your body settle.</p>
+  </div>
+  <a class="btn btn-secondary" href="/resources#tools">Try calm breathing</a>
+</section>
+
+<p class="meta center">Safe Space is not an emergency service. If you are in danger, use
+  <a href="/support/crisis">Get help now</a>.</p>

@@ -1,0 +1,33 @@
+<%- include('_nav') %>
+<h1>Messages</h1>
+<p class="meta">Messages sent through the contact form. Replies to members appear in their Messages page;
+  visitors without an account must be answered by email.</p>
+
+<div class="segmented" role="group" aria-label="Filter by status" style="margin-bottom:1rem">
+  <a href="/admin/messages" class="<%= !status ? 'active' : '' %>">All</a>
+  <% statuses.forEach((s) => { %>
+    <a href="/admin/messages?status=<%= s %>" class="<%= status === s ? 'active' : '' %>"><%= s[0].toUpperCase() + s.slice(1) %></a>
+  <% }) %>
+</div>
+
+<% if (messages.length === 0) { %>
+  <p class="meta">No messages<%= status ? ' with status "' + status + '"' : '' %>.</p>
+<% } else { %>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Subject</th><th>From</th><th>Status</th><th>Replies</th><th>Last activity</th></tr></thead>
+      <tbody>
+        <% messages.forEach((m) => { %>
+          <tr class="<%= m.admin_unread ? 'unread' : '' %>">
+            <td><a href="/admin/messages/<%= m.id %>"><strong><%= m.subject %></strong></a>
+              <% if (m.admin_unread) { %><span class="badge">New</span><% } %></td>
+            <td><%= m.name %><br><span class="meta"><%= m.user_id ? 'Member' : 'Visitor — reply by email' %></span></td>
+            <td><span class="status status-<%= m.status %>"><%= m.status %></span></td>
+            <td><%= m.reply_count %></td>
+            <td class="meta"><%= m.updated_at %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>

@@ -149,6 +149,40 @@ async function seedDemo(conn) {
     reportsAdded++;
   }
   console.log(`✓ Demo reports: ${reportsAdded} added`);
+
+  // Messages to the admins (skipped if the table doesn't exist yet — start
+  // the app once so db/migrate.js creates it).
+  const [[hasMessages]] = await conn.query(
+    `SELECT COUNT(*) AS n FROM information_schema.tables
+      WHERE table_schema = DATABASE() AND table_name = 'messages'`
+  );
+  let messagesAdded = 0;
+  if (hasMessages.n) {
+    for (const m of data.demoMessages) {
+      const [[exists]] = await conn.query(
+        'SELECT id FROM messages WHERE user_id = ? AND subject = ? LIMIT 1', [users[m.user], m.subject]
+      );
+      if (exists) continue;
+      const [[u]] = await conn.query('SELECT display_name, email FROM users WHERE id = ?', [users[m.user]]);
+      const last = m.replies[m.replies.length - 1];
+      const status = !last ? 'open' : last.fromAdmin ? 'answered' : 'open';
+      const [res] = await conn.query(
+        `INSERT INTO messages (user_id, name, email, subject, body, status, admin_unread, user_unread, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?)`,
+        [users[m.user], u.display_name, u.email, m.subject, m.body, status, status === 'open' ? 1 : 0,
+          hoursAgo(m.hoursAgo), hoursAgo(last ? last.hoursAgo : m.hoursAgo)]
+      );
+      for (const r of m.replies) {
+        await conn.query(
+          `INSERT INTO message_replies (message_id, author_id, from_admin, body, created_at) VALUES (?, ?, ?, ?, ?)`,
+          [res.insertId, r.fromAdmin ? (moderator ? moderator.id : null) : users[m.user], r.fromAdmin ? 1 : 0,
+            r.body, hoursAgo(r.hoursAgo)]
+        );
+      }
+      messagesAdded++;
+    }
+  }
+  console.log(`✓ Demo messages: ${messagesAdded} added`);
 }
 
 async function run() {

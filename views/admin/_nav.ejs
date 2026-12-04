@@ -1,0 +1,8 @@
+<nav class="admin-nav" aria-label="Administration">
+  <a href="/admin" class="<%= currentPath === '/admin' || currentPath === '/admin/' ? 'active' : '' %>">Overview</a>
+  <a href="/admin/messages" class="<%= currentPath.startsWith('/admin/messages') ? 'active' : '' %>">Messages<% if (adminUnreadMessages) { %> <span class="badge"><%= adminUnreadMessages %></span><% } %></a>
+  <a href="/moderation" class="<%= currentPath.startsWith('/moderation') ? 'active' : '' %>">Moderation</a>
+  <a href="/admin/resources" class="<%= currentPath.startsWith('/admin/resources') ? 'active' : '' %>">Resources</a>
+  <a href="/admin/support" class="<%= currentPath.startsWith('/admin/support') ? 'active' : '' %>">Support directory</a>
+  <a href="/admin/users" class="<%= currentPath.startsWith('/admin/users') ? 'active' : '' %>">Accounts</a>
+</nav>

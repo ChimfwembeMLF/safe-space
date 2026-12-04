@@ -1,17 +1,14 @@
 // Public home page. Crisis + support info is reachable without an account (SRS §8.1).
 const express = require('express');
 const router = express.Router();
-const { Resources, SupportContacts } = require('../models');
+const { Posts, SupportContacts } = require('../models');
 
 router.get('/', async (req, res, next) => {
   try {
-    const [resources, emergency] = await Promise.all([
-      Resources.published(),
-      SupportContacts.emergency(),
-    ]);
+    const [posts, emergency] = await Promise.all([Posts.visible(), SupportContacts.emergency()]);
     res.render('index', {
       title: 'Safe Space — Mental health support',
-      resources: resources.slice(0, 3),
+      recentPosts: posts.slice(0, 3),
       emergency,
     });
   } catch (err) {

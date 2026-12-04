@@ -4,6 +4,11 @@
 
 SET FOREIGN_KEY_CHECKS = 0;
 
+-- Tables added by db/migrate.js (recreated automatically when the app starts).
+DROP TABLE IF EXISTS message_replies;
+DROP TABLE IF EXISTS messages;
+DROP TABLE IF EXISTS login_events;
+DROP TABLE IF EXISTS page_views;
 DROP TABLE IF EXISTS moderation_actions;
 DROP TABLE IF EXISTS reports;
 DROP TABLE IF EXISTS comments;
