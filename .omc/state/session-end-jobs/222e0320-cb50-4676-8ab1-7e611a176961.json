@@ -1,0 +1,376 @@
+{
+  "version": 1,
+  "jobId": "f9496cef-d6a6-4b3e-8ddc-b65d851b990e",
+  "sessionId": "222e0320-cb50-4676-8ab1-7e611a176961",
+  "scopeKey": "18de6c41f87ffb84cbb7da86b7b2e2ed230bd681b2fbabd360fe52ab23c39d2d",
+  "revision": 60,
+  "createdAt": "2026-12-03T12:58:26.508Z",
+  "updatedAt": "2026-12-03T12:58:57.791Z",
+  "producerGraceExpiresAt": "2026-12-03T12:58:56.511Z",
+  "bestEffortDeadlineAt": "2026-12-03T12:59:49.511Z",
+  "producers": {
+    "core": {
+      "state": "sealed",
+      "intentKey": "dc61af5bad6ddb307f4ddac05a8e19590da242502f111651dffc60890f1a8761",
+      "payloadDigest": "dc61af5bad6ddb307f4ddac05a8e19590da242502f111651dffc60890f1a8761",
+      "sealedAt": "2026-12-03T12:58:56.841Z",
+      "sealedBy": "recovery"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-12-03T12:58:26.523Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "2821b3d4d70aea1d5861fe4ab3ba17e2f0255029879370f7c908ab80ff19b137",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/929495648202/scratchpad",
+          "prompt_id": "5f9e412f-2d80-4dda-b53e-41ca8bd910f7",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "ended_at": "2026-12-03T12:58:56.703Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-03T12:58:56.573Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "c819b86b-e196-44f1-b0da-8ca6fa2ac33b",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:59:06.513Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:58:56.832Z"
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "5c099fe0e90818eb3bf141b728a85120cb24a9648bdcf5c0cd8044b886aa032d",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/929495648202/scratchpad",
+          "prompt_id": "5f9e412f-2d80-4dda-b53e-41ca8bd910f7",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "completedAt": "2026-12-03T12:58:26.523Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "5d996d72c29e9bf6f29b2ea86e4cc4c545d325396d2699fd0f496dfb6e3fdd83",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/929495648202/scratchpad",
+          "prompt_id": "5f9e412f-2d80-4dda-b53e-41ca8bd910f7",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "ended_at": "2026-12-03T12:58:56.703Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-03T12:58:56.856Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "ab176e42-e13b-40d0-a9fc-7cf6a4ce577a",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:59:06.513Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:58:56.986Z"
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "fd6221c18feeb4679f59a260ccc77c51b9091d2c91b09530212ace3a02d4f5c8",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/929495648202/scratchpad",
+          "prompt_id": "5f9e412f-2d80-4dda-b53e-41ca8bd910f7",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "ended_at": "2026-12-03T12:58:56.703Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-03T12:58:57.000Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "3e4ec9f4-69e8-412e-8b49-58c60ebd47c4",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:59:06.513Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:58:57.120Z"
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "f216e7373c872fad1d32cef6254c6eb0e0aa1ece4e1b589de56f38e4d4e013a8",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/929495648202/scratchpad",
+          "prompt_id": "5f9e412f-2d80-4dda-b53e-41ca8bd910f7",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-03T12:58:57.136Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "690d7254-db4b-4075-b8fd-c2a939481d71",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:59:06.513Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:58:57.270Z"
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "7c0d435f40026590e245d654e53f2aa2c5d1588699526ca63f6eccc758f1a4b0",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/929495648202/scratchpad",
+          "prompt_id": "5f9e412f-2d80-4dda-b53e-41ca8bd910f7",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "ended_at": "2026-12-03T12:58:56.703Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-03T12:58:57.285Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "02ed270d-af65-43a9-a331-bbce4a351df4",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:59:06.513Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:58:57.390Z"
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "49f85861e131f37f929e92623ef05a4a3272df212b888d42907e844c8a0de2f3",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/929495648202/scratchpad",
+          "prompt_id": "5f9e412f-2d80-4dda-b53e-41ca8bd910f7",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "ended_at": "2026-12-03T12:58:56.703Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-03T12:58:57.406Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "81d0a09b-a38c-4b1c-bca4-3c50cf5bf005",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:59:06.513Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:58:57.522Z"
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "0b7a6045bd7fca0609f5084ceb75880a00bd90ed68065e6c732e9e6c352603f3",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/929495648202/scratchpad",
+          "prompt_id": "5f9e412f-2d80-4dda-b53e-41ca8bd910f7",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "ended_at": "2026-12-03T12:58:56.703Z",
+          "reason": "other",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-03T12:58:57.538Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "d4182f39-13a9-4826-839d-6baf2016f14c",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:59:06.513Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:58:57.644Z"
+    },
+    "spawn-next": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "9078e2fa9c3f639da691d31620573639ef3fb2941cd63881938d430f79e7df6b",
+      "payload": {
+        "transcriptPath": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+        "cwd": "/Users/kangwa/Documents/clients/safe-space",
+        "reason": "other",
+        "input": {
+          "session_id": "222e0320-cb50-4676-8ab1-7e611a176961",
+          "transcript_path": "/Users/kangwa/.claude/projects/-Users-kangwa-Documents-clients-safe-space/222e0320-cb50-4676-8ab1-7e611a176961.jsonl",
+          "cwd": "/Users/kangwa/Documents/clients/safe-space",
+          "scratchpad_dir": "/private/tmp/claude-501/s/929495648202/scratchpad",
+          "prompt_id": "5f9e412f-2d80-4dda-b53e-41ca8bd910f7",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-03T12:58:57.656Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "6c43c5bf-fa40-4ec3-8277-782479cbcda9",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-03T12:59:06.513Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-03T12:58:57.763Z"
+    }
+  },
+  "owner": null,
+  "phase": "complete",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-12-03T12:58:57.775Z",
+    "ownerNonce": "a1c8f3b8-6531-45e4-8e12-90ce765689b3"
+  },
+  "completion": {
+    "completedAt": "2026-12-03T12:58:57.775Z",
+    "terminalDigest": "60dadd9d6b3ffdd44331decc6375125bba34ddc2e39a01b879ad945f8f74fe9c",
+    "terminalRevision": 59
+  }
+}

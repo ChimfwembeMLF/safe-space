@@ -1,12 +1,18 @@
 {
   "version": 2,
-  "cursor": 0,
+  "cursor": 1,
   "tickets": [
     {
       "sessionId": "c40ed9d9-5471-485f-beeb-724e9cfafb56",
       "attempts": 0,
       "retryAt": "2026-12-03T12:01:39.559Z",
       "acknowledgedAt": "2026-12-03T12:02:10.747Z"
+    },
+    {
+      "sessionId": "222e0320-cb50-4676-8ab1-7e611a176961",
+      "attempts": 0,
+      "retryAt": "2026-12-03T12:58:26.523Z",
+      "acknowledgedAt": "2026-12-03T12:58:57.799Z"
     }
   ]
 }

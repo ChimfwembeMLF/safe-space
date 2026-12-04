@@ -151,6 +151,42 @@
       "accessCount": 1,
       "lastAccessed": 1796300981397,
       "type": "file"
+    },
+    {
+      "path": "db/migrate.js",
+      "accessCount": 1,
+      "lastAccessed": 1796372479509,
+      "type": "file"
+    },
+    {
+      "path": "models/index.js",
+      "accessCount": 1,
+      "lastAccessed": 1796372518936,
+      "type": "file"
+    },
+    {
+      "path": "app.js",
+      "accessCount": 1,
+      "lastAccessed": 1796372519807,
+      "type": "file"
+    },
+    {
+      "path": "middleware/analytics.js",
+      "accessCount": 1.999944028327135,
+      "lastAccessed": 1796372537230,
+      "type": "file"
+    },
+    {
+      "path": "routes/resources.js",
+      "accessCount": 1,
+      "lastAccessed": 1796372704780,
+      "type": "file"
+    },
+    {
+      "path": "public/js/main.js",
+      "accessCount": 1,
+      "lastAccessed": 1796372742639,
+      "type": "file"
     }
   ],
   "userDirectives": []
